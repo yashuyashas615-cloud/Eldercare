@@ -8,6 +8,222 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <p>ELDERCARE project foundation is being set up.</p>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ELDERCARE home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span><strong>ELDERCARE</strong><small>Care management</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link is-active" type="button" data-view="dashboard">
+          <span aria-hidden="true">⌂</span> Dashboard
+        </button>
+        <button class="nav-link" type="button" data-view="residents">
+          <span aria-hidden="true">♙</span> Residents
+        </button>
+        <button class="nav-link" type="button" data-view="rooms">
+          <span aria-hidden="true">▦</span> Rooms
+        </button>
+        <button class="nav-link" type="button" data-view="medicines">
+          <span aria-hidden="true">✚</span> Medicines
+        </button>
+        <button class="nav-link" type="button" data-view="care">
+          <span aria-hidden="true">♡</span> Care Records
+        </button>
+        <button class="nav-link" type="button" data-view="reports">
+          <span aria-hidden="true">▤</span> Reports
+        </button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Local data storage</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SENIOR CITIZEN CARE</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="profile-chip" aria-label="ELDERCARE team workspace">
+          <span class="profile-avatar" aria-hidden="true">EC</span>
+          <span><strong>Team workspace</strong><small>Administrator</small></span>
+        </div>
+      </header>
+
+      <section id="dashboard-view" class="view-panel" aria-labelledby="dashboard-heading">
+        <p id="dashboard-message" class="message is-error" role="status" aria-live="polite" hidden></p>
+        <div class="welcome-row">
+          <div>
+            <h2 id="dashboard-heading">Overview</h2>
+            <p class="muted">A clear view of your care home's residents and resources.</p>
+          </div>
+          <button class="button button-primary" type="button" data-add-resident>＋ Add resident</button>
+        </div>
+
+        <div class="stats-grid" aria-live="polite">
+          <article class="stat-card">
+            <span class="stat-icon icon-blue" aria-hidden="true">♙</span>
+            <p>Total residents</p><strong id="total-residents">0</strong>
+            <small>Registered residents</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon icon-green" aria-hidden="true">✓</span>
+            <p>Active residents</p><strong id="active-residents">0</strong>
+            <small>Currently receiving care</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon icon-purple" aria-hidden="true">▦</span>
+            <p>Total rooms</p><strong id="total-rooms">0</strong>
+            <small>Room records</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon icon-orange" aria-hidden="true">⌂</span>
+            <p>Available rooms</p><strong id="available-rooms">0</strong>
+            <small>Marked available</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon icon-pink" aria-hidden="true">✚</span>
+            <p>Medicine records</p><strong id="total-medicines">0</strong>
+            <small>Medicine entries</small>
+          </article>
+        </div>
+
+        <section class="content-card recent-card" aria-labelledby="recent-heading">
+          <div class="card-heading">
+            <div><h2 id="recent-heading">Recently registered</h2><p class="muted">The latest residents to join.</p></div>
+            <button class="text-button" type="button" data-go="residents">View all residents <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Resident</th><th>Room</th><th>Joining date</th><th>Status</th></tr></thead>
+              <tbody id="recent-residents">
+                <tr><td class="empty-state" colspan="4">No residents have been registered yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="residents-view" class="view-panel" aria-labelledby="residents-heading" hidden>
+        <div class="welcome-row">
+          <div>
+            <h2 id="residents-heading">Resident management</h2>
+            <p class="muted">Keep resident profiles and status up to date.</p>
+          </div>
+          <button id="add-resident-button" class="button button-primary" type="button">＋ Add resident</button>
+        </div>
+        <p id="resident-message" class="message" role="status" aria-live="polite" hidden></p>
+        <section class="content-card">
+          <div class="filters-row">
+            <label class="search-field">
+              <span class="visually-hidden">Search residents</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="resident-search" type="search" placeholder="Search name, phone or room" autocomplete="off">
+            </label>
+            <label class="filter-field">Gender
+              <select id="gender-filter">
+                <option value="">All genders</option><option>Female</option><option>Male</option><option>Other</option>
+              </select>
+            </label>
+            <label class="filter-field">Status
+              <select id="status-filter">
+                <option value="">All statuses</option><option>Active</option><option>Inactive</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Resident</th><th>Age / Gender</th><th>Phone</th><th>Room</th><th>Joined</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
+              </thead>
+              <tbody id="resident-list">
+                <tr><td class="empty-state" colspan="7">No residents yet. Add a resident to get started.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="resident-count" class="table-footnote">0 residents</p>
+        </section>
+      </section>
+
+      <section id="rooms-view" class="view-panel" data-module-panel="rooms" hidden>
+        <div class="content-card placeholder-card"><span class="placeholder-icon">▦</span><h2>Rooms</h2><p>This section is ready for the Rooms module.</p></div>
+      </section>
+      <section id="medicines-view" class="view-panel" data-module-panel="medicines" hidden>
+        <div class="content-card placeholder-card"><span class="placeholder-icon">✚</span><h2>Medicines</h2><p>This section is ready for the Medicines module.</p></div>
+      </section>
+      <section id="care-view" class="view-panel" data-module-panel="care" hidden>
+        <div class="content-card placeholder-card"><span class="placeholder-icon">♡</span><h2>Care Records</h2><p>This section is ready for the Care Records module.</p></div>
+      </section>
+      <section id="reports-view" class="view-panel" data-module-panel="reports" hidden>
+        <div class="content-card placeholder-card"><span class="placeholder-icon">▤</span><h2>Reports</h2><p>This section is ready for the Reports module.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="resident-dialog" class="modal">
+    <form id="resident-form" class="modal-form">
+      <div class="modal-heading">
+        <div><p class="eyebrow">RESIDENT PROFILE</p><h2 id="resident-dialog-title">Add resident</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="resident-dialog" aria-label="Close">×</button>
+      </div>
+      <input id="resident-id" type="hidden">
+      <div class="form-grid">
+        <label class="form-field full-width">Full name <span aria-hidden="true">*</span>
+          <input id="resident-name" name="name" type="text" maxlength="100" required autocomplete="name">
+        </label>
+        <label class="form-field">Age <span aria-hidden="true">*</span>
+          <input id="resident-age" name="age" type="number" min="0" max="130" required>
+        </label>
+        <label class="form-field">Gender <span aria-hidden="true">*</span>
+          <select id="resident-gender" name="gender" required>
+            <option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option>
+          </select>
+        </label>
+        <label class="form-field">Phone <span aria-hidden="true">*</span>
+          <input id="resident-phone" name="phone" type="tel" maxlength="30" required autocomplete="tel">
+        </label>
+        <label class="form-field">Room number <span aria-hidden="true">*</span>
+          <input id="resident-room" name="roomNumber" type="text" maxlength="30" required>
+        </label>
+        <label class="form-field full-width">Address <span aria-hidden="true">*</span>
+          <textarea id="resident-address" name="address" rows="2" maxlength="300" required autocomplete="street-address"></textarea>
+        </label>
+        <label class="form-field">Joining date <span aria-hidden="true">*</span>
+          <input id="resident-joining-date" name="joiningDate" type="date" required>
+        </label>
+        <label class="form-field">Emergency contact <span aria-hidden="true">*</span>
+          <input id="resident-emergency-contact" name="emergencyContact" type="text" maxlength="100" required>
+        </label>
+        <label class="form-field">Status
+          <select id="resident-status" name="status"><option>Active</option><option>Inactive</option></select>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="button button-secondary" type="button" data-close-dialog="resident-dialog">Cancel</button>
+        <button id="save-resident-button" class="button button-primary" type="submit">Save resident</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="resident-details-dialog" class="modal details-modal" aria-labelledby="details-title">
+    <div class="modal-heading">
+      <div><p class="eyebrow">RESIDENT PROFILE</p><h2 id="details-title">Resident details</h2></div>
+      <button class="icon-button" type="button" data-close-dialog="resident-details-dialog" aria-label="Close">×</button>
+    </div>
+    <dl id="resident-details" class="details-grid"></dl>
+    <div class="modal-actions">
+      <button class="button button-secondary" type="button" data-close-dialog="resident-details-dialog">Close</button>
+    </div>
+  </dialog>
+
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/residents.js"></script>
+  <script defer src="js/rooms.js"></script>
+  <script defer src="js/medicines.js"></script>
+  <script defer src="js/care.js"></script>
+  <script defer src="js/reports.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
