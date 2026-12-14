@@ -1,98 +1,139 @@
 # ELDERCARE – Senior Citizen Care and Management System
 
-A browser-based college project built with HTML, CSS, vanilla JavaScript, and
-LocalStorage. No backend, framework, or external API is required.
+## Introduction
 
-## Project structure
+ELDERCARE is a small browser-based system for organizing information in a
+senior care home. Staff can manage residents, rooms, medicines, daily care
+activities, and summary reports from one dashboard.
+
+The project is made for a college Git Mini Project. It uses no server or
+database. Records are saved in the browser's LocalStorage.
+
+## Problem statement
+
+Care homes need to keep resident details and daily care information organized.
+When this information is kept in separate notes, it can be difficult to find
+current room assignments, medicine schedules, and activity records. ELDERCARE
+provides one simple place to review and update these records.
+
+## Objectives
+
+- Keep resident information in one place.
+- Assign residents to rooms and check room capacity.
+- Record medicine schedules and daily care activities.
+- Show useful counts in reports.
+- Store project data in browser LocalStorage.
+- Practice working as a team with Git branches and pull requests.
+
+## Technologies used
+
+- HTML
+- CSS
+- Vanilla JavaScript
+- Browser LocalStorage
+- Git and GitHub
+
+## Project modules
+
+1. **Dashboard** – Shows a summary and recently registered residents.
+2. **Residents** – Adds, edits, searches, and manages resident profiles.
+3. **Rooms** – Shows rooms, capacity, availability, and resident assignments.
+4. **Medicines** – Manages medicine details, dates, and Taken/Pending status.
+5. **Daily Care Records** – Saves, edits, searches, and deletes resident
+   activity records.
+6. **Reports** – Summarizes residents, rooms, medicines, and care records;
+   exports resident information as CSV.
+
+## Features
+
+- Responsive navigation for all project modules.
+- Resident records are linked to other modules using the resident ID.
+- Shared records are saved as arrays under the LocalStorage keys `residents`,
+  `rooms`, `medicines`, and `careRecords`.
+- Care records can be searched and filtered by resident and activity date.
+- Reports read the same LocalStorage records used by the other modules.
+- Resident information can be downloaded as a CSV file.
+
+## Folder structure
 
 ```text
-eldercare-mini-project/
+Eldercare/
 ├── index.html
-├── css/style.css
-├── js/app.js
-├── js/storage.js
-├── js/residents.js
-├── js/rooms.js
-├── js/medicines.js
-├── js/care.js
-├── js/reports.js
+├── css/
+│   └── style.css
+├── js/
+│   ├── app.js
+│   ├── storage.js
+│   ├── residents.js
+│   ├── rooms.js
+│   ├── medicines.js
+│   ├── care.js
+│   └── reports.js
 ├── README.md
 └── .gitignore
 ```
 
-## Getting started
+## How to run the project
 
-Open `index.html` in a modern browser. Data is saved in that browser's
-LocalStorage and is not shared across browsers or devices.
+1. Clone the repository or download its source code.
+2. Open the project folder.
+3. Open `index.html` in a modern web browser.
+4. Use the navigation menu to open each module.
 
-## Shared integration contract
+No package installation or server is required. Data stays in the LocalStorage
+of the browser where it was entered. Clearing browser data removes these
+records.
 
-The shared LocalStorage keys are `residents`, `rooms`, `medicines`, and
-`careRecords`. Each key stores a JSON array. Use the shared helpers in
-`js/storage.js`; do not access or overwrite another module's files.
+## Shared data and integration
 
-### Resident record
+The modules use `js/storage.js` to read and save the shared LocalStorage keys.
+Each key stores a JSON array. Do not make a second copy of resident data:
+medicine and care records refer to residents by their existing `id`.
 
-`residents` contains objects with this shape:
+The application loads the storage and resident scripts, then the feature
+modules, and finally `js/app.js`. Each feature module initializes when its
+navigation section is first opened and renders inside the existing section.
 
-```js
-{
-  id: "unique-string",
-  name: "Jordan Lee",
-  age: 76,
-  gender: "Female", // "Female", "Male", or "Other"
-  phone: "555-0100",
-  address: "12 Example Street",
-  roomNumber: "A-12",
-  joiningDate: "2026-03-20", // YYYY-MM-DD
-  emergencyContact: "Taylor Lee — 555-0101",
-  status: "Active", // "Active" or "Inactive"
-  createdAt: "2026-03-20T10:00:00.000Z",
-  updatedAt: "2026-03-20T10:00:00.000Z"
-}
+## Git commands and branching workflow
+
+The repository's current default branch is `master`. Start each piece of work
+from the shared base and use a separate feature branch:
+
+```bash
+git clone https://github.com/yashuyashas615-cloud/Eldercare.git
+cd Eldercare
+git switch master
+git pull origin master
+git switch -c feature/care-records-reports
 ```
 
-Keep these property names and status values unchanged when linking care,
-medicine, or room records. Use `id` as the stable resident reference;
-`roomNumber` is a display/assignment value, not a resident ID.
+Commit only the files for the feature you are working on:
 
-### Shared JavaScript APIs
+```bash
+git add js/care.js
+git commit -m "feat: add daily care records"
 
-- `window.EldercareStorage.getRecords(key)` returns an array for one of the
-  four shared keys, or an empty array if the key is not stored yet.
-- `window.EldercareStorage.saveRecords(key, records)` validates the key and
-  array, persists it, and dispatches `eldercare:records-changed` with
-  `event.detail.key`.
-- `window.EldercareStorage.createId()` creates a unique ID.
-- `window.Residents.getAll()` returns a shallow copy of the current resident
-  list. `window.Residents.reload()` refreshes it from LocalStorage.
+git add js/reports.js
+git commit -m "feat: add reports module"
 
-The application loads scripts in `index.html` in dependency order:
-`storage.js`, `residents.js`, the four teammate module scripts, then `app.js`.
-Each teammate module can expose a global object with an `init({ root, storage })`
-function: `window.Rooms`, `window.Medicines`, `window.CareRecords`, or
-`window.Reports`. The shared app calls the matching initializer when its nav
-section is first opened. `root` is that section's element and `storage` is the
-shared `EldercareStorage` API. A module can render its own section inside
-`root` and subscribe to `eldercare:records-changed` to refresh dependent views.
+git add README.md
+git commit -m "docs: describe ELDERCARE project"
 
-Room records used by the dashboard have a `status` property with the exact
-value `"Available"` for available rooms; all room objects count toward the
-total. Medicine records count as entries in the `medicines` array.
+git push -u origin feature/care-records-reports
+```
 
-### Team/Git integration
+Open a pull request from `feature/care-records-reports` into `master`. Review
+the changes and resolve any conflicts before merging. Do not force-push shared
+branches or replace another member's work.
 
-1. Members 2 and 3 should clone the repository and create their own branches
-   from the shared base (for example `feature/rooms` and `feature/medicines-care-reports`).
-2. Keep implementation changes in the owned module files: `rooms.js`,
-   `medicines.js`, `care.js`, and `reports.js`. These files are reserved for
-   those members and are intentionally empty in the foundation branch.
-3. Coordinate any required shared markup changes in `index.html` or shared
-   styles in `css/style.css`; do not replace either file wholesale. Prefer
-   rendering module UI within the provided section `root` from that module's
-   initializer to avoid conflicts.
-4. Commit and push each feature branch, then open a pull request to merge it
-   into the agreed base branch. Review and resolve shared-file conflicts
-   rather than force-pushing or copying one branch over another.
-5. Before merging, verify script order, the shared keys and record contracts,
-   and that every module works alongside Dashboard and Residents.
+## Screenshots
+
+Add screenshots of the dashboard, resident list, room management, medicine
+management, daily care records, and reports here when available. Screenshots
+can be saved in a `screenshots/` folder and linked from this section.
+
+## Conclusion
+
+ELDERCARE demonstrates how a small care home can organize resident and care
+information in a simple web application. The project also gives team members
+practice with JavaScript, LocalStorage, Git branches, and pull requests.
